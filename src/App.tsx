@@ -8,8 +8,8 @@ import { AlertsList } from './components/Alerts/AlertsList';
 import { HarvestManagement } from './components/Harvest/HarvestManagement';
 import { MaintenanceSchedule } from './components/Maintenance/MaintenanceSchedule';
 import { ImportExportModal } from './components/ImportExport/ImportExportModal';
-import { mockTowers, mockCrops, mockHarvests, mockMaintenanceTasks, mockAlerts } from './data/mockData';
-import { Alert, Tower, Crop, Harvest, MaintenanceTask } from './types/farm';
+import { mockTowers, mockCrops, mockHarvests, mockMaintenanceTasks, mockAlerts, mockSales, mockExpenses } from './data/mockData';
+import { Alert, Tower, Crop, Harvest, MaintenanceTask, Sale, Expense } from './types/farm';
 
 function App() {
   const [activeTab, setActiveTab] = useState('dashboard');
@@ -18,6 +18,10 @@ function App() {
   const [crops, setCrops] = useState<Crop[]>(mockCrops);
   const [harvests, setHarvests] = useState<Harvest[]>(mockHarvests);
   const [maintenanceTasks, setMaintenanceTasks] = useState<MaintenanceTask[]>(mockMaintenanceTasks);
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars
+  const [sales, setSales] = useState<Sale[]>(mockSales);
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars
+  const [expenses, setExpenses] = useState<Expense[]>(mockExpenses);
   const [showNotifications, setShowNotifications] = useState(false);
   const [showImportExport, setShowImportExport] = useState(false);
 
@@ -69,6 +73,9 @@ function App() {
             towers={towers} 
             crops={crops} 
             alerts={activeAlerts}
+            harvests={harvests}
+            sales={sales}
+            expenses={expenses}
           />
         );
       case 'towers':

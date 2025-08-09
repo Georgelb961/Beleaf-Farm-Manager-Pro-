@@ -1,21 +1,23 @@
 import React from 'react';
 import { StatsCard } from './StatsCard';
-import { Building2, Sprout, HardDrive as Harvest, AlertTriangle, TrendingUp, Droplets } from 'lucide-react';
-import { Tower, Crop, Alert } from '../../types/farm';
+import { AlertTriangle, TrendingUp, Droplets, Package, DollarSign, CreditCard } from 'lucide-react';
+import { Tower, Alert, Harvest, Sale, Expense } from '../../types/farm';
 
 interface DashboardOverviewProps {
   towers: Tower[];
-  crops: Crop[];
   alerts: Alert[];
+  harvests: Harvest[];
+  sales: Sale[];
+  expenses: Expense[];
 }
 
-export const DashboardOverview: React.FC<DashboardOverviewProps> = ({ towers, crops, alerts }) => {
-  const activeTowers = towers.filter(t => t.status === 'active').length;
-  const totalPlants = towers.reduce((sum, tower) => sum + tower.currentPlants, 0);
-  const harvestReady = crops.filter(c => c.stage === 'harvest').length;
+export const DashboardOverview: React.FC<DashboardOverviewProps> = ({ towers, alerts, harvests, sales, expenses }) => {
   const criticalAlerts = alerts.filter(a => a.type === 'critical' && !a.resolved).length;
   const avgTemperature = towers.reduce((sum, tower) => sum + tower.temperature, 0) / towers.length;
   const avgHumidity = towers.reduce((sum, tower) => sum + tower.humidity, 0) / towers.length;
+  const totalHarvestKg = harvests.reduce((sum, h) => sum + h.weight, 0);
+  const totalSales = sales.reduce((sum, s) => sum + s.total_amount, 0);
+  const totalExpenses = expenses.reduce((sum, e) => sum + e.amount, 0);
 
   return (
     <div className="space-y-6">
@@ -24,29 +26,29 @@ export const DashboardOverview: React.FC<DashboardOverviewProps> = ({ towers, cr
         
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6 gap-6">
           <StatsCard
-            title="Active Towers"
-            value={activeTowers}
-            change="+2 this month"
+            title="Total Sales"
+            value={`$${totalSales.toFixed(2)}`}
+            change="+10% vs last month"
             changeType="positive"
-            icon={Building2}
+            icon={DollarSign}
             color="green"
           />
           
           <StatsCard
-            title="Total Plants"
-            value={totalPlants}
-            change="+15% vs last month"
-            changeType="positive"
-            icon={Sprout}
-            color="blue"
+            title="Total Expenses"
+            value={`$${totalExpenses.toFixed(2)}`}
+            change="+5% vs last month"
+            changeType="negative"
+            icon={CreditCard}
+            color="red"
           />
           
           <StatsCard
-            title="Ready to Harvest"
-            value={harvestReady}
-            change="3 crops pending"
-            changeType="neutral"
-            icon={Harvest}
+            title="Total Harvest"
+            value={`${totalHarvestKg.toFixed(1)} kg`}
+            change="2% vs last week"
+            changeType="positive"
+            icon={Package}
             color="yellow"
           />
           

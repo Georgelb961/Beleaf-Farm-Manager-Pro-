@@ -130,22 +130,26 @@ ${allData.maintenance}`;
       
       try {
         switch (importType) {
-          case 'towers':
+          case 'towers': {
             const towers = parseTowersFromCSV(csvContent);
             onImportTowers(towers);
             break;
-          case 'crops':
+          }
+          case 'crops': {
             const crops = parseCropsFromCSV(csvContent);
             onImportCrops(crops);
             break;
-          case 'harvests':
+          }
+          case 'harvests': {
             const harvests = parseHarvestsFromCSV(csvContent);
             onImportHarvests(harvests);
             break;
-          case 'maintenance':
+          }
+          case 'maintenance': {
             const tasks = parseMaintenanceFromCSV(csvContent);
             onImportMaintenance(tasks);
             break;
+          }
         }
         alert(`${importType} imported successfully!`);
         onClose();
@@ -281,7 +285,7 @@ ${allData.maintenance}`;
                   </label>
                   <select
                     value={importType}
-                    onChange={(e) => setImportType(e.target.value as any)}
+                    onChange={(e) => setImportType(e.target.value as 'towers' | 'crops' | 'harvests' | 'maintenance')}
                     className="w-full border border-gray-300 rounded-lg px-3 py-2 focus:ring-2 focus:ring-green-500 focus:border-green-500"
                   >
                     <option value="towers">Towers</option>

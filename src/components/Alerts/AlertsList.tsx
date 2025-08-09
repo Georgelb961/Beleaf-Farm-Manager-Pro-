@@ -1,6 +1,6 @@
 import React from 'react';
 import { Alert } from '../../types/farm';
-import { AlertTriangle, Info, X, CheckCircle } from 'lucide-react';
+import { AlertTriangle, Info, CheckCircle } from 'lucide-react';
 
 interface AlertsListProps {
   alerts: Alert[];

@@ -72,3 +72,29 @@ export interface Alert {
   timestamp: string;
   resolved: boolean;
 }
+
+export interface Sale {
+  id: string;
+  timestamp: string;
+  user_id: string;
+  client: string;
+  crop: string;
+  qty_kg: number;
+  unit_price: number;
+  total_amount: number;
+  invoice_id?: string;
+  payment_status: 'paid' | 'unpaid' | 'pending';
+  photo_receipt_url?: string;
+}
+
+export interface Expense {
+  id: string;
+  timestamp: string;
+  user_id: string;
+  supplier: string;
+  category: 'seeds' | 'nutrients' | 'utilities' | 'maintenance' | 'other';
+  amount: number;
+  currency: string;
+  notes?: string;
+  photo_receipt_url?: string;
+}

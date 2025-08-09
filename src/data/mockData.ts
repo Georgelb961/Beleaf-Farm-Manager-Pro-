@@ -1,4 +1,4 @@
-import { Tower, Crop, Harvest, MaintenanceTask, Alert } from '../types/farm';
+import { Tower, Crop, Harvest, MaintenanceTask, Alert, Sale, Expense } from '../types/farm';
 
 export const mockTowers: Tower[] = [
   // Tank 1 - Groups A, B, C
@@ -405,5 +405,82 @@ export const mockAlerts: Alert[] = [
     message: 'Tank 2 temperature slightly elevated',
     timestamp: '2024-01-23T11:15:00Z',
     resolved: false
+  }
+];
+
+export const mockSales: Sale[] = [
+  {
+    id: '1',
+    timestamp: '2024-01-20',
+    user_id: '1',
+    client: 'Local Grocer',
+    crop: 'Lettuce - Butterhead',
+    qty_kg: 2.4,
+    unit_price: 20.00,
+    total_amount: 48.00,
+    payment_status: 'paid'
+  },
+  {
+    id: '2',
+    timestamp: '2024-01-18',
+    user_id: '2',
+    client: 'Restaurant A',
+    crop: 'Basil - Sweet Basil',
+    qty_kg: 1.8,
+    unit_price: 20.00,
+    total_amount: 36.00,
+    payment_status: 'paid'
+  },
+  {
+    id: '3',
+    timestamp: '2024-01-22',
+    user_id: '1',
+    client: 'Local Grocer',
+    crop: 'Spinach - Baby Leaf',
+    qty_kg: 3.2,
+    unit_price: 20.00,
+    total_amount: 64.00,
+    payment_status: 'unpaid'
+  },
+    {
+    id: '4',
+    timestamp: '2024-01-21',
+    user_id: '3',
+    client: 'Farmers Market',
+    crop: 'Arugula - Wild Rocket',
+    qty_kg: 2.1,
+    unit_price: 25.71,
+    total_amount: 54.00,
+    payment_status: 'paid'
+  }
+];
+
+export const mockExpenses: Expense[] = [
+  {
+    id: '1',
+    timestamp: '2024-01-15',
+    user_id: '1',
+    supplier: 'Hydroponics Inc.',
+    category: 'nutrients',
+    amount: 150.00,
+    currency: 'USD'
+  },
+  {
+    id: '2',
+    timestamp: '2024-01-10',
+    user_id: '1',
+    supplier: 'Seeds & Co.',
+    category: 'seeds',
+    amount: 75.50,
+    currency: 'USD'
+  },
+  {
+    id: '3',
+    timestamp: '2024-01-20',
+    user_id: '2',
+    supplier: 'City Electric',
+    category: 'utilities',
+    amount: 250.00,
+    currency: 'USD'
   }
 ];

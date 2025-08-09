@@ -53,6 +53,7 @@ export const exportMaintenanceToCSV = (tasks: MaintenanceTask[]): string => {
 // Import functions
 export const parseTowersFromCSV = (csvContent: string): Tower[] => {
   const lines = csvContent.trim().split('\n');
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars
   const headers = lines[0].split(',');
   
   return lines.slice(1).map((line, index) => {

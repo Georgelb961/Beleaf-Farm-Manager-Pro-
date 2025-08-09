@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Harvest } from '../../types/farm';
-import { Plus, Download, Calendar, Package, DollarSign, Award } from 'lucide-react';
+import { Plus, Download, Package, DollarSign, Award } from 'lucide-react';
 
 interface HarvestManagementProps {
   harvests: Harvest[];
